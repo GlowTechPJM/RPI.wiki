@@ -1,101 +1,77 @@
-# Conexión Servidor cliente.
+# Servidor de Chat con WebSockets en Java
 
-***
-## Explicación código servidor
-### 1. Inicialización del Servidor
-java
+Este código representa un servidor de chat utilizando websockets en Java.
+
+## Clase `ChatServer`
+
+```java
+package com.project;
+
+// Importaciones...
 
 public class ChatServer extends WebSocketServer {
 
-    // ...
+    // Variables miembro...
+
     public ChatServer(int port) {
-        super(new InetSocketAddress(port));
+        // Constructor...
     }
-    // ...
+
+    @Override
+    public void onStart() {
+        // Inicialización y configuración al iniciar el servidor...
+        // - Obtiene la dirección IP y el puerto del servidor.
+        // - Establece ajustes para la conexión perdida.
+        // - Ejecuta un comando para mostrar información en la pantalla.
+    }
+
+    @Override
+    public void onOpen(WebSocket conn, ClientHandshake handshake) {
+        // Maneja la conexión de un cliente:
+        // - Identifica la plataforma del cliente (Android o escritorio).
+        // - Realiza acciones basadas en la plataforma.
+        // - Envía mensajes de bienvenida y otros mensajes según la plataforma.
+    }
+
+    @Override
+    public void onClose(WebSocket conn, int code, String reason, boolean remote) {
+        // Maneja la desconexión de un cliente:
+        // - Informa a todos sobre la desconexión del cliente.
+    }
+
+    @Override
+    public void onMessage(WebSocket conn, String message) {
+        // Maneja la recepción de un mensaje:
+        // - Procesa los mensajes recibidos (texto o imagen) y realiza acciones correspondientes.
+    }
+
+    @Override
+    public void onError(WebSocket conn, Exception ex) {
+        // Maneja los errores:
+        // - Muestra los errores que ocurren en el servidor.
+    }
+
+    // Otros métodos para operaciones del servidor...
+
+    // Método para mostrar texto en la pantalla.
+    public static void executeDisplayCommandtexto(String text) {
+        // Implementación para mostrar texto en la pantalla.
+    }
+
+    // Método para mostrar una imagen en la pantalla.
+    public static void executeDisplayCommandimage(String image) {
+        // Implementación para mostrar una imagen en la pantalla.
+    }
+
+    // Método para obtener el primer proceso.
+    public static String getFirstProcess() {
+        // Implementación para obtener información del primer proceso.
+    }
+
+    // Método para ejecutar un comando para detener un proceso.
+    public static void executeKillCommand(String numeroProceso) {
+        // Implementación para detener un proceso específico.
+    }
+
+    // Otros métodos de utilidad...
 }
-
-Aquí se define la clase ChatServer que extiende WebSocketServer. Se proporciona un constructor que toma un puerto como parámetro y llama al constructor de la clase base (WebSocketServer) con una dirección de socket.
-
-### 2. Métodos de Ciclo de Vida del Servidor java
-
-`@Override
-
-public void onStart() {
-    // ...
-}´
-
-
-@Override
-
-
-public void onOpen(WebSocket conn, ClientHandshake handshake) {
-
-    // ...
-
-}
-
-
-@Override
-public void onClose(WebSocket conn, int code, String reason, boolean remote) {
-    // ...
-}
-
-@Override
-public void onMessage(WebSocket conn, String message) {
-    // ...
-}
-
-@Override
-public void onError(WebSocket conn, Exception ex) {
-    // ...
-}`
-Estos métodos son ganchos de eventos proporcionados por la biblioteca org.java_websocket que se llaman en diferentes momentos durante la vida del servidor. Por ejemplo, onStart se llama cuando el servidor se inicia, onOpen cuando un cliente se conecta, onClose cuando un cliente se desconecta, onMessage cuando se recibe un mensaje, y onError en caso de un error.
-
-3. Métodos Funcionales del Servidor
-java
-`public void runServerBucle() {`
-`// ...`
-`}`
-`public void sendList(WebSocket conn) {`
-    `// ...`
-`}´# 
-`public String getConnectionId(WebSocket connection) {`
-    `// ...`
-`}`
-
-`public String[] getClients() {`
-    `// ...`
-`}`
-
-`public WebSocket getClientById(String clientId) {`
-    `// ...`
-`}`
-
-`private String getWifiIP() {`
-    `// ...`
-`}``
-Estos son métodos adicionales utilizados por el servidor para realizar diversas funciones. Por ejemplo, runServerBucle inicia y detiene el servidor según la entrada del usuario, sendList envía la lista de clientes a un cliente específico, y otros métodos gestionan la obtención de identificadores de conexión, listas de clientes y direcciones IP.
-
-4. Método onMessage
-java
-`@Override`
-`public void onMessage(WebSocket conn, String message) {`
-    `// ...`
-`}`
-Este método maneja los mensajes recibidos por el servidor. Analiza el contenido del mensaje, determina la plataforma desde la que se envió el mensaje (Android, Flutter, lista, privado o difusión) y toma acciones en consecuencia, como enviar mensajes privados, difusiones o listas de clientes.
-
-5. Método getWifiIP
-java
-`private String getWifiIP() {`
-    `// ...`
-`}`
-Este método obtiene la dirección IP de la interfaz de red Wi-Fi del servidor.
-
-6. Método runServerBucle
-java
-`public void runServerBucle() {`
-    `// ...`
-`}`
-Este método inicia y detiene el servidor en un bucle hasta que el usuario escribe "exit".
-
-En resumen, el código define un servidor WebSocket que gestiona la comunicación entre clientes a través de mensajes, maneja eventos de conexión y desconexión, y proporciona funcionalidades adicionales para la gestión del servidor. La mayoría de las acciones específicas del servidor ocurren en los métodos de ciclo de vida del servidor y en el método onMessage, donde se procesan los mensajes recibidos.
