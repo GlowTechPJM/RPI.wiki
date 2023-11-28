@@ -1,0 +1,100 @@
+== Protocolo de Comunicación Cliente-Servidor ==
+
+=== Autenticación ===
+* '''Mensaje del Cliente:'''
+<pre>
+{
+  "action": "authenticate",
+  "username": "user",
+  "password": "pass"
+}
+</pre>
+* '''Respuesta del Servidor (Éxito - Autenticación):'''
+<pre>
+{
+  "action": "authentication_result",
+  "success": true,
+  "message": "Autenticación exitosa"
+}
+</pre>
+* '''Respuesta del Servidor (Fallo - Autenticación):'''
+<pre>
+{
+  "action": "authentication_result",
+  "success": false,
+  "message": "Credenciales inválidas"
+}
+</pre>
+
+=== Conexión ===
+* '''Notificación de Conexión:'''
+<pre>
+{
+  "action": "connection_notification",
+  "message": "Bienvenido a la sala de chat"
+}
+</pre>
+
+=== Mensajes Enviados ===
+* '''Recepción de Mensajes de Chat (Texto):'''
+<pre>
+{
+  "action": "received_message",
+  "sender": "username",
+  "message": "texto aquí"
+}
+</pre>
+* '''Recepción de Mensajes de Chat (Imagen):'''
+<pre>
+{
+  "action": "received_image",
+  "sender": "username",
+  "image": "ruta_de_la_imagen"
+}
+</pre>
+
+=== Acciones Adicionales ===
+* '''Solicitud de Lista de Clientes Conectados:'''
+<pre>
+{
+  "action": "get_connected_clients",
+  "platform": "android" /* o "desktop" */
+}
+</pre>
+* '''Respuesta del Servidor con Lista de Clientes:'''
+<pre>
+{
+  "action": "connected_clients_list",
+  "platform": "android",
+  "clients": ["client1", "client2", "..."]
+}
+</pre>
+
+=== Comportamiento del Código (Ejemplo) ===
+```java
+@Override
+public void onMessage(WebSocket conn, String message) {
+    try {
+        JSONObject objRequest = new JSONObject(message);
+        String action = objRequest.getString("action");
+
+        switch (action) {
+            case "authenticate":
+                // Lógica de autenticación en el servidor
+                // ...
+                break;
+            case "get_connected_clients":
+                // Lógica para obtener la lista de clientes conectados
+                // ...
+                break;
+            // Manejo de otros tipos de mensajes
+            // ...
+            default:
+                // Acción predeterminada en caso de acción desconocida
+                // ...
+                break;
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
